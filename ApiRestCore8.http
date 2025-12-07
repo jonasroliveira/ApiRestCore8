@@ -1,0 +1,6 @@
+@ApiRestCore8_HostAddress = http://localhost:5146
+
+GET {{ApiRestCore8_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

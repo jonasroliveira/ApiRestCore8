@@ -1,0 +1,64 @@
+CREATE DATABASE aula;
+
+
+CREATE TABLE Produtos (
+    Id INT IDENTITY(1,1) NOT NULL,
+    Produto NVARCHAR(150) NOT NULL,
+    Descricao NVARCHAR(255),
+    Valor DECIMAL(18,2) NOT NULL CHECK (Valor >= 0),
+    Obs NVARCHAR(500),
+
+    CONSTRAINT PK_Produtos PRIMARY KEY (Id)
+);
+
+INSERT INTO Produtos (Produto, Descricao, Valor, Obs)
+VALUES
+('Notebook Dell', 'Notebook Dell Inspiron 15', 4500.00, 'Produto em promoção'),
+('Mouse Logitech', 'Mouse sem fio Logitech', 120.90, 'Garantia de 2 anos'),
+('Teclado Mecânico', 'Teclado mecânico RGB', 389.99, NULL),
+('Monitor LG 24"', 'Monitor Full HD IPS 24 polegadas', 899.50, 'Entrada HDMI e DisplayPort'),
+('Headset Gamer', 'Headset gamer surround 7.1', 299.90, 'Modelo confortável para longas sessões'),
+('Cadeira Gamer', 'Cadeira gamer ergonômica', 1299.00, 'Suporta até 150kg'),
+('Webcam Logitech', 'Webcam Full HD 1080p', 549.99, NULL);
+
+
+/* procedure */
+
+CREATE PROCEDURE sp_Produtos_Listar
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        Id,
+        Produto,
+        Descricao,
+        Valor,
+        Obs
+    FROM Produtos;
+END;
+
+
+CREATE PROCEDURE sp_Produtos_Atualizar
+(
+    @Id INT,
+    @Produto NVARCHAR(150),
+    @Descricao NVARCHAR(255),
+    @Valor DECIMAL(18,2),
+    @Obs NVARCHAR(500)
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE Produtos
+    SET
+        Produto   = @Produto,
+        Descricao = @Descricao,
+        Valor     = @Valor,
+        Obs       = @Obs
+    WHERE Id = @Id;
+
+    -- Retorno simples de sucesso
+    SELECT @@ROWCOUNT AS RegistrosAfetados;
+END;
